@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>wybmbb💕</title>
+
+
+<style>
+:root {
+  --pink: #ff5e8a;
+}
+
+* {
+  box-sizing: border-box;
+  font-family: 'Courier New', Courier, monospace;  
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: url("sgden.jpg") center / cover no-repeat fixed;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.8s ease;
+}
+
+body.fade-out {
+  opacity: 0;
+}
+
+/* ---------- SCREEN OVERLAY ---------- */
+
+.screen {
+  display: none;
+  width: 90%;
+  max-width: 420px;
+  padding: 24px;
+  border-radius: 20px;
+  background: rgba(255, 170, 190, 0);
+  animation: fade 0.6s ease;
+}
+
+.screen.active {
+  display: block;
+}
+
+h1, p {
+  text-align: center;
+  color: white;
+  text-shadow: 0 3px 8px rgba(0,0,0,0.6);
+}
+
+/* ---------- CAPTCHA CHECK ---------- */
+
+.captcha-box {
+  background: rgba(252, 252, 252, 0.85);
+  backdrop-filter: blur(10px);
+  border-radius: 14px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  cursor: pointer;
+}
+
+.checkbox {
+  width: 30px;
+  height: 30px;
+  border: 2px solid #ff5e8a;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.checkbox.checked {
+  background: #f8f8f8;
+  color: var(--pink);
+}
+
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid #ffd6e3;
+  border-top: 4px solid var(--pink);
+  border-radius: 50%;
+  margin: 22px auto;
+  animation: spin 1s linear infinite;
+}
+
+/* ---------- CAPTCHA GRID ---------- */
+
+.captcha-card {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(50px);
+  border-radius: 16px;
+  padding: 18px;
+}
+
+.captcha-title {
+  text-align: center;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--pink);
+  margin-bottom: 14px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.tile {
+  aspect-ratio: 1 / 1;
+  border-radius: 10px;
+  border: 3px solid transparent;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tile.selected {
+  border-color: var(--pink);
+}
+
+button {
+  margin-top: 16px;
+  width: 100%;
+  padding: 14px;
+  border-radius: 12px;
+  border: none;
+  background: var(--pink);
+  color: white;
+}
+
+/* ---------- VALENTINE ---------- */
+
+#screen3 {
+  max-width: 90vw;
+}
+
+.valentine-area {
+  position: relative;
+  height: 560px;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.plant {
+  position: absolute;
+  font-size: 28px;
+}
+
+.love-message {
+  margin-top: 16px;
+  text-align: center;
+  font-size: 1.4rem;
+  color: white;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.love-message.show {
+  opacity: 1;
+}
+
+
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes fade { from { opacity:0; transform: translateY(12px); } to { opacity:1; transform: translateY(0); } }
+</style>
+
+</head>
+
+<body>
+
+<!-- SCREEN 1 -->
+
+<div class="screen active" id="screen1">
+  <h1>security check</h1>
+  <div class="captcha-box" id="captchaCheck">
+    <div class="checkbox" id="checkbox"></div>
+    <div>I am a baked bean</div>
+  </div>
+  <div id="loading" style="display:none;">
+    <div class="spinner"></div>
+    <p>Verifying…</p>
+  </div>
+</div>
+
+<!-- SCREEN 2 -->
+
+<div class="screen" id="screen2">
+  <div class="captcha-card">
+    <div class="captcha-title">Select all images with your valentine:</div>
+    <div class="grid">
+      <div class="tile" data-correct="true"><img src="shaun1.jpeg"></div>
+      <div class="tile" data-correct="true"><img src="shaun2.jpeg"></div>
+      <div class="tile" data-correct="true"><img src="shaun3.jpeg"></div>
+      <div class="tile" data-correct="true"><img src="shaun4.jpg"></div>
+      <div class="tile" data-correct="true"><img src="shaun5.jpg"></div>
+      <div class="tile" data-correct="true"><img src="shaun6.jpg"></div>
+      <div class="tile" data-correct="true"><img src="shaun7.jpg"></div>
+      <div class="tile" data-correct="true"><img src="shaun8.jpg"></div>
+      <div class="tile" data-correct="true"><img src="shaun9.jpg"></div>
+    </div>
+    <button id="verifyBtn">Verify</button>
+  </div>
+</div>
+
+<!-- SCREEN 3 -->
+
+<div class="screen" id="screen3">
+  <h1>❤️Happy Valentine’s Day❤️</h1>
+  <p>Click below to plant love 🌱</p>
+  <div class="valentine-area" id="valentineArea"></div>
+  <div class="love-message" id="loveMessage">i love you bb🫶🏼</div>
+</div>
+
+<script>
+const s1 = document.getElementById("screen1");
+const s2 = document.getElementById("screen2");
+const s3 = document.getElementById("screen3");
+const checkbox = document.getElementById("checkbox");
+const loading = document.getElementById("loading");
+
+/* ---------- ROBOT ---------- */
+document.getElementById("captchaCheck").onclick = () => {
+  checkbox.classList.add("checked");
+  checkbox.textContent = "🥰";
+  loading.style.display = "block";
+
+  setTimeout(() => {
+    document.body.classList.add("fade-out");
+
+    setTimeout(() => {
+      document.body.style.backgroundImage = "url('scn2.jpeg')";
+      s1.classList.remove("active");
+      s2.classList.add("active");
+      document.body.classList.remove("fade-out");
+    }, 600);
+  }, 1200);
+};
+
+/* ---------- CAPTCHA ---------- */
+document.querySelectorAll(".tile").forEach(tile => {
+  tile.onclick = () => tile.classList.toggle("selected");
+});
+
+document.getElementById("verifyBtn").onclick = () => {
+  let ok = true;
+  document.querySelectorAll(".tile").forEach(tile => {
+    const need = tile.dataset.correct === "true";
+    if (need !== tile.classList.contains("selected")) ok = false;
+  });
+
+  if (ok) {
+    document.body.style.backgroundImage = "url('sta.jpeg')";
+    s2.classList.remove("active");
+    s3.classList.add("active");
+  } else {
+    alert("Try again 💔");
+  }
+};
+
+/* ---------- PLANT LOVE ---------- */
+const area = document.getElementById("valentineArea");
+const loveMsg = document.getElementById("loveMessage");
+let tulips = 0;
+
+area.onclick = e => {
+  const plant = document.createElement("div");
+  plant.className = "plant";
+  plant.textContent = "🫘";
+  plant.style.left = e.offsetX + "px";
+  plant.style.top = e.offsetY + "px";
+  area.appendChild(plant);
+
+  const growTime = 5000 + Math.random() * 5000;
+
+  setTimeout(() => plant.textContent = "🌱", growTime);
+  setTimeout(() => {
+    plant.textContent = "🌷";
+    tulips++;
+    if (tulips >= 10) {
+      loveMsg.classList.add("show");
+    }
+  }, growTime + 3000);
+};
+</script>
+
+</body>
+</html>
